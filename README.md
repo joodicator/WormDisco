@@ -2,11 +2,17 @@
 
 This is a Python script that monitors asynchronous online games of
 [Dire Wolf Digital's adaptation of the card game Dune: Imperium](https://www.direwolfdigital.com/dune-imperium/)
-and sends a notification to one or more Discord channels whenever the active player changes.
-This saves players from having to continuously log in to the server to check if they have a new
-turn to play.
+and sends a notification to one or more [Discord](https://discord.com) channels whenever a new turn
+starts and the active player changes. This saves players from having to continuously log in to the
+server to check if they have a new turn to play.
 
-## Supported integrations
+## Etymology
+
+*Worm*: legacy/internal name of the Dune: Imperium digital game server and client, based
+on reverse-engineered resources)
+*Disco*: abbreviation of *Discord*.
+
+## Connection methods
 
 Information about active games is retrieved by logging in to Dire Wolf's game server via a human
 player's account in the same way that the Steam Windows client does so. A player's username and
@@ -19,17 +25,6 @@ See [this article](https://support.discord.com/hc/en-us/articles/228383668-Intro
 user-friendly introduction to Webhooks in Discord, and
 [this article](https://docs.discord.com/developers/resources/webhook#execute-webhook)
 for technical details.
-
-## Possible future extensions
-
-This is a work in progress, and might be updated in the future with:
-- mapping Discord users to Dire Wolf or Steam users to allow individual user notification;
-- support for platforms other than Discord;
-- support for games visible to multiple different Dire Wolf users;
-- support for running without using a human Dire Wolf user account;
-- inclusion of more in-game information in the notifications;
-- customisation of the notifications' format and contents;
-- more comprehensive documentation, tests, and packaging/release infrastructure.
 
 ## Prerequisites
 
@@ -79,6 +74,17 @@ Restart=on-failure
 RestartSec=10
 ```
 
+## Possible future extensions
+
+This is a work in progress, and might be updated in the future with:
+- mapping Discord users to Dire Wolf or Steam users to allow individual user notification;
+- support for platforms other than Discord;
+- support for games visible to multiple different Dire Wolf users;
+- support for running without using a human Dire Wolf user account;
+- inclusion of more in-game information in the notifications;
+- customisation of the notifications' format and contents;
+- more comprehensive documentation, tests, and packaging/release infrastructure.
+- 
 ## Contributing
 
 Suggested improvements are welcome, both via issues on the GitHub repository
