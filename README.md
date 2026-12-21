@@ -77,7 +77,7 @@ RestartSec=10
 ## Possible future extensions
 
 This is a work in progress, and might be updated in the future with:
-- mapping Discord users to Dire Wolf or Steam users to allow individual user notification;
+- improved mapping of Discord users to Dire Wolf or Steam users;
 - support for platforms other than Discord;
 - support for games visible to multiple different Dire Wolf users;
 - support for running without using a human Dire Wolf user account;

@@ -184,7 +184,11 @@ def handle_game_update(game):
         conn.commit()
 
     if not turn_handled:
-        message = f'**{game_name}**, turn {turn_number}: **{active_player_name}**\'s turn.'
+        discord_user_id = DIREWOLF_TO_DISCORD_USERS[active_player_name]
+        active_player_text = (
+            active_player_name if discord_user_id is None else
+            f'<@{discord_user_id}> ({active_player_name})')
+        message = f'{game_name}, turn {turn_number}: **{active_player_text}** to play.'
         execute_webhook(message)
         print(message)
 
@@ -210,7 +214,7 @@ def get_auth_token():
     res = worm_http_client.post(
         url=urllib.parse.urlunsplit(('https', WORM_AUTH_HOST, WORM_AUTH_PATH, '', '')),
         data={
-            'username': DIREWOLF_USERNAME,
+            'username': DIREWOLF_EMAIL,
             'password': DIREWOLF_PASSWORD,
             'format': 'json',
             'deviceID': device_id,

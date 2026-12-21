@@ -1,4 +1,4 @@
-# Username and password of the Dire Wolf account used to observe game statuses:
+# Username and password of the Dire Wolf account used to observe game statuses.
 DIREWOLF_USERNAME = ''
 DIREWOLF_PASSWORD = ''
 
@@ -7,3 +7,11 @@ DISCORD_WEBHOOK_URLS = [
     'https://discord.com/api/webhooks/WEBHOOK1ID/WEBHOOK1TOKEN',
     'https://discord.com/api/webhooks/WEBHOOK2ID/WEBHOOK2TOKEN',
 ]
+
+# Mapping from Dire Wolf usernames to Discord user IDs.
+# Dire Wolf usernames are written without discriminator, so just "JohnDoe" and not "JohnDoe+1234".
+# Discord user IDs are strings of 18 decimal digits obtained by right-clicking a user in developer mode. 
+DIREWOLF_TO_DISCORD_USERS = {
+   'JohnDoe': '123456789012345678',
+   'JaneDoe': '567890123456789012',
+}
