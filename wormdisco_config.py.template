@@ -1,0 +1,9 @@
+# Username and password of the Dire Wolf account used to observe game statuses:
+DIREWOLF_USERNAME = ''
+DIREWOLF_PASSWORD = ''
+
+# Discord WebHook URLs to which game updates shall be distributed.
+DISCORD_WEBHOOK_URLS = [
+    'https://discord.com/api/webhooks/WEBHOOK1ID/WEBHOOK1TOKEN',
+    'https://discord.com/api/webhooks/WEBHOOK2ID/WEBHOOK2TOKEN',
+]
