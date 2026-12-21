@@ -78,3 +78,8 @@ ExecStart=/usr/bin/env python3 -u wormdisco.py
 Restart=on-failure
 RestartSec=10
 ```
+
+## Contributing
+
+Suggested improvements are welcome, both via issues on the GitHub repository
+and via pull requests.
