@@ -1,16 +1,16 @@
 # WormDisco - new turn alerts in Discord for Dune: Imperium
 
 This is a Python script that monitors asynchronous online games of
-[Dire Wolf Digital's adaptation of the card game Dune: Imperium](https://www.direwolfdigital.com/dune-imperium/)
+[Dire Wolf Digital's adaptation of the card game *Dune: Imperium*](https://www.direwolfdigital.com/dune-imperium/)
 and sends a notification to one or more [Discord](https://discord.com) channels whenever a new turn
 starts and the active player changes. This saves players from having to continuously log in to the
 server to check if they have a new turn to play.
 
 ## Etymology
 
-*Worm*: legacy/internal name of the Dune: Imperium digital game server and client, based
-on reverse-engineered resources)
-*Disco*: abbreviation of *Discord*.
+- *Worm*: legacy/internal name of the *Dune: Imperium* digital game server and client, based
+on reverse-engineered resource names.
+- *Disco*: abbreviation of *Discord*.
 
 ## Connection methods
 
