@@ -1,4 +1,4 @@
-# WormDisco - new turn alerts in Discord for Dune: Imperium
+# WormDisco - new turn alerts in Discord for *Dune: Imperium*
 
 This is a Python script that monitors asynchronous online games of
 [Dire Wolf Digital's adaptation of the card game *Dune: Imperium*](https://www.direwolfdigital.com/dune-imperium/)
