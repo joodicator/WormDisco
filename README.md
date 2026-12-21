@@ -36,7 +36,7 @@ for technical details.
 
 - The third-party [HTTPX](https://www.python-httpx.org/) package for Python.
 
-# Installation and usage
+## Installation and usage
 
 Clone this repository with Git, or download the repository contents from
 [GitHub](https://github.com/joodicator/WormDisco). Copy `wormdisco_config.py.template`
@@ -77,7 +77,8 @@ RestartSec=10
 ## Possible future extensions
 
 This is a work in progress, and might be updated in the future with:
-- improved mapping of Discord users to Dire Wolf or Steam users;
+- better error messages on configuration errors
+- automatic detection of Dire Wolf/Discord account mapping via linked Steam accounts;
 - support for platforms other than Discord;
 - support for games visible to multiple different Dire Wolf users;
 - support for running without using a human Dire Wolf user account;
