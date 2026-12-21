@@ -39,7 +39,6 @@ def main():
     auth_token = None
 
     while True:
-        print(time.strftime('=== %Y-%m-%d %H:%M:%S ==='))
 
         if auth_token is None:
             auth_token = get_auth_token()
@@ -54,12 +53,9 @@ def main():
 
         if games is not None:
             for game in games:
-                print(json.dumps(game), file=sys.stderr)
                 handle_game_update(game)
 
         clean_db()
-
-        print()
         time.sleep(POLL_INTERVAL_S)
 
 def db_connect():
@@ -170,6 +166,21 @@ def handle_game_update(game):
                 [last_active_player_id] = ?
         """, (game_id, turn_number, active_player_id)).fetchone() is not None
 
+    if not turn_handled:
+        print(time.strftime('=== %Y-%m-%d %H:%M:%S ==='), file=sys.stderr)
+        print(json.dumps(game, indent='  '), file=sys.stderr)
+        
+        discord_user_id = DIREWOLF_TO_DISCORD_USERS.get(active_player_name)
+        active_player_text = (
+            active_player_name if discord_user_id is None else
+            f'<@{discord_user_id}> ({active_player_name})')
+        message = f'{game_name}, turn {turn_number}: **{active_player_text}** to play.'
+        execute_webhook(message)
+
+        print(message)
+        print(file=sys.stderr)
+
+    with db_connect() as conn:
         conn.execute("""
             INSERT OR REPLACE INTO [games] (
                 [game_id],
@@ -180,17 +191,7 @@ def handle_game_update(game):
                 [last_seen_time]
             ) VALUES (?, ?, ?, ?, ?, ?)
         """, (game_id, created_time, last_move_time, turn_number, active_player_id, int(time.time())))
-
         conn.commit()
-
-    if not turn_handled:
-        discord_user_id = DIREWOLF_TO_DISCORD_USERS[active_player_name]
-        active_player_text = (
-            active_player_name if discord_user_id is None else
-            f'<@{discord_user_id}> ({active_player_name})')
-        message = f'{game_name}, turn {turn_number}: **{active_player_text}** to play.'
-        execute_webhook(message)
-        print(message)
 
 def clean_db():
     with db_connect() as conn:
