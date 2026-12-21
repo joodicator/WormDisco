@@ -84,7 +84,7 @@ This is a work in progress, and might be updated in the future with:
 - inclusion of more in-game information in the notifications;
 - customisation of the notifications' format and contents;
 - more comprehensive documentation, tests, and packaging/release infrastructure.
-- 
+
 ## Contributing
 
 Suggested improvements are welcome, both via issues on the GitHub repository
